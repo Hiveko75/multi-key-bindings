@@ -7,6 +7,11 @@ version = project.mod_version
 group = project.maven_group
 
 repositories {
+	// Controlling and Searchables for 26.4, compile only (Hiveko's unofficial 26.4 build)
+	exclusiveContent {
+		forRepository { maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" } }
+		filter { includeGroup "maven.modrinth" }
+	}
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
@@ -35,8 +40,8 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	
     // Optional compile time dependency for development
-    compileOnly files("libs/Searchables-fabric-26.3-1.0.3.jar")
-    compileOnly files("libs/Controlling-fabric-26.3-26.3.4.jar")
+    compileOnly "maven.modrinth:searchables:94oAHeMG" // Searchables 1.0.1 for 26.4
+    compileOnly "maven.modrinth:controlling:lHSh7lKA" // Controlling 26.4.3
 
 	testImplementation sourceSets.client.output
 	testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
