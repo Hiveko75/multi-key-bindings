@@ -120,7 +120,7 @@ public abstract class NewKeyBindsScreenMixin extends KeyBindsScreen  {
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"), remap = false)
-    private void renderMkbPopup(GuiGraphicsExtractor gfx, CallbackInfo ci) {
+    private void renderMkbPopup(net.minecraft.client.gui.GuiGraphicsExtractor gfx, CallbackInfo ci) {
         mkbProfileController().renderPopup(gfx, gfx.mouseX(), gfx.mouseY());
     }
 
